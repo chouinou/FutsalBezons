@@ -41,6 +41,7 @@ class DashboardController extends AbstractDashboardController
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
         yield MenuItem::section('En attente');
+        yield MenuItem::linkTo(PendingUsersCrudController::class, 'Inscriptions en attente', 'fa fa-check');
         yield MenuItem::linkTo(PendingMembershipCrudController::class, 'Adhésions en attente', 'fa fa-user-clock');
         yield MenuItem::linkTo(PendingPaymentCrudController::class, 'Paiements en attente', 'fa fa-clock');
         yield MenuItem::section('Administration');
