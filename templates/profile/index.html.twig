@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+    <h1>Mon profil</h1>
+
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}<p class="{{ type }}">{{ message }}</p>{% endfor %}
+    {% endfor %}
+
+    <h2>Mes informations</h2>
+    <ul>
+        <li>{{ app.user.firstName }} {{ app.user.lastName }}</li>
+        <li>{{ app.user.email }}</li>
+        <li>{{ app.user.phone }}</li>
+    </ul>
+
+    <h2>Mes adhésions</h2>
+
+    {% if season and not hasCurrent %}
+        <p>Vous n’avez pas de demande pour la saison {{ season.name }}.</p>
+        <a href="{{ path('app_membership') }}">Faire ma demande d’adhésion</a>
+    {% elseif not season %}
+        <p>Les adhésions ne sont pas ouvertes pour le moment.</p>
+    {% endif %}
+
+    {% for row in rows %}
+        {% set membership = row.membership %}
+        <section>
+            <h3>Saison {{ membership.seasonId.name }}</h3>
+            <p>Statut : <strong>{{ membership.status }}</strong></p>
+
+            {% if membership.status == 'Abandonné' %}
+                {% if membership.rejection %}<p>Motif : {{ membership.rejection }}</p>{% endif %}
+                <p>Contactez le club pour reprendre votre demande.</p>
+            {% else %}
+                <p>
+                    Certificat médical :
+                    {% if membership.medicalCheck is same as(true) %}validé
+                    {% elseif membership.medicalCheck is same as(false) %}refusé, contactez le club
+                    {% else %}à présenter au club{% endif %}
+                </p>
+                <p>
+                    Réglé : {{ (row.paid / 100)|number_format(2, ',', ' ') }} € |
+                    Reste à régler : {{ (row.remaining / 100)|number_format(2, ',', ' ') }} €
+                </p>
+            {% endif %}
+
+            {% set pending = membership.payments|filter(p => p.status == 'En cours') %}
+            {% if pending|length > 0 %}
+                <h4>Paiements en cours</h4>
+                <ul>
+                    {% for payment in pending %}
+                        <li>{{ payment.date|date('d/m/Y') }} : {{ payment.amount|number_format(2, ',', ' ') }} € ({{ payment.method }})</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    {% endfor %}
+
+    <a href="{{ path('app_logout') }}">Se déconnecter</a>
+{% endblock %}
