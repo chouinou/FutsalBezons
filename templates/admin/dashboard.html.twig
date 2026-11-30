@@ -1,0 +1,44 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Tableau de bord{% endblock %}
+
+{% block main %}
+    {% if stats %}
+        <h2>À traiter</h2>
+        <div class="row">
+            {% for card in [
+                {label: 'Comptes à valider', value: stats.pendingUsers, route: 'admin_pending_users_index'},
+                {label: 'Adhésions en attente', value: stats.pendingMemberships, route: 'admin_pending_membership_index'},
+                {label: 'Paiements en attente', value: stats.pendingPayments, route: 'admin_pending_payment_index'},
+            ] %}
+                <div class="col-md-4 mb-3">
+                    <div class="card"><div class="card-body">
+                        <h3>{{ card.value }}</h3>
+                        <a href="{{ path(card.route) }}">{{ card.label }}</a>
+                    </div></div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if stats.season %}
+            <h2>Saison {{ stats.season }}</h2>
+            <p>Adhésions validées : <strong>{{ stats.members }}</strong></p>
+            <p>Montant encaissé : <strong>{{ stats.collected|number_format(2, ',', ' ') }} €</strong></p>
+        {% else %}
+            <p>Aucune saison active.</p>
+        {% endif %}
+    {% endif %}
+
+    <h2>Prochains événements</h2>
+    <ul>
+        {% for event in events %}
+            <li>
+                {{ event.startDate|date('d/m/Y H:i') }} : {{ event.type }}
+                {% if event.teamId %}({{ event.teamId.name }}){% endif %},
+                {{ event.locationId.name }}
+            </li>
+        {% else %}
+            <li>Aucun événement à venir.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
