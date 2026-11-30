@@ -95,9 +95,36 @@ hr { margin: 0; border: 0; border-top: 1px solid var(--line); }
 
 /* Subtle pitch markings use CSS and stay behind the event content. */
 .feature { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; min-height: 260px; padding: clamp(1.25rem, 5vw, 3.25rem); border-radius: 16px; background: linear-gradient(120deg, #152a49 8%, #193d84 60%, #2157c4); color: white; }
-.feature::before, .feature::after { position: absolute; z-index: -1; border: 2px solid #ffffff30; pointer-events: none; content: ""; }
-.feature::before { top: 50%; right: -4.5rem; width: 18rem; aspect-ratio: 1; border-radius: 50%; transform: translateY(-50%); }
-.feature::after { top: 0; bottom: 0; right: 6.5rem; border-width: 0 0 0 2px; }
+.feature::before {
+    /* Both markings share an axis. The circle radius is limited by the nearest edge. */
+    
+    --pitch-inset: clamp(0.5rem, 1.5vw, 1rem);
+    --pitch-line-width: 2px;
+    --pitch-line-start: calc(var(--pitch-axis) - var(--pitch-line-width) / 2);
+    --pitch-line-end: calc(var(--pitch-axis) + var(--pitch-line-width) / 2);
+    --pitch-ring-outside: calc(100% - var(--pitch-inset));
+    --pitch-ring-inside: calc(var(--pitch-ring-outside) - var(--pitch-line-width));
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    opacity: 0.22;
+    background:
+        linear-gradient(
+            to right,
+            transparent var(--pitch-line-start),
+            white var(--pitch-line-start) var(--pitch-line-end),
+            transparent var(--pitch-line-end)
+        ),
+        radial-gradient(
+            circle closest-side at var(--pitch-axis) 50%,
+            transparent var(--pitch-ring-inside),
+            white var(--pitch-ring-inside) var(--pitch-ring-outside),
+            transparent var(--pitch-ring-outside)
+        );
+}
 .feature .stack { gap: 0.65rem; }
 .feature strong { color: #d9e7ff; font-size: 0.875rem; }
 .feature h2 { font-size: clamp(1.8rem, 5vw, 2.65rem); }
@@ -162,7 +189,6 @@ tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 400px) {
     .feature { grid-template-columns: minmax(0, 1fr); }
-    .feature::before, .feature::after { display: none; }
     .date-tile { display: none; }
     .event { grid-template-columns: 3.6rem minmax(0, 1fr); gap: 0.5rem 0.7rem; }
     .event > .badge { grid-column: 2; }
@@ -464,8 +490,6 @@ progress { width: 100%; height: 0.8rem; accent-color: #0451cd; }
 @media (max-width: 760px) {
     .app-page { padding-block: 1rem 2rem; }
     .training-hero { grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; }
-    .feature::before { display: block; right: -5rem; width: 13rem; }
-    .feature::after { display: block; right: 3.8rem; }
     .date-tile { display: grid; min-width: 60px; padding: 0.6rem 0.45rem; }
 }
 
@@ -477,4 +501,46 @@ progress { width: 100%; height: 0.8rem; accent-color: #0451cd; }
     .payment-table .icon { display: none; }
     .shirt-number { width: 34px; height: 34px; }
     .profile-photo { width: 54px; height: 54px; }
+}
+/* Ballon au point d’engagement */
+.feature {
+    --pitch-axis: 84%;
+    --pitch-ball-size: clamp(1.25rem, 5vw, 3rem);
+    --hero-padding: clamp(1.25rem, 5vw, 3.25rem);
+    padding: var(--hero-padding);
+}
+
+.feature::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: var(--pitch-axis);
+    width: var(--pitch-ball-size);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            rgb(255 255 255 / 60%),
+            transparent 40%,
+            rgb(10 24 52 / 45%) 85%
+        ),
+        url("./assets/bezons-futsal-ball.svg") center / 106% no-repeat;
+
+    box-shadow: 0.15rem 0.25rem 0.45rem rgb(8 20 42 / 45%);
+}
+
+/* Place la tuile de date au-dessus du ballon sur le tableau de bord. */
+.training-hero {
+    min-height: 16.25rem;
+}
+
+.training-hero > .date-tile {
+    align-self: start;
+    margin-block-start: calc(0.75rem - var(--hero-padding));
+    padding-block: 0.45rem;
 }
