@@ -155,4 +155,9 @@ class Events
 
         return $this;
     }
+
+    public function __toString(): string
+    {
+        return $this->type . ' le ' . $this->start_date->format('Y-m-d H:i:s') . ' avec l\'équipe ' . $this->team_id;
+    }
 }

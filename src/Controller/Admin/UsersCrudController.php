@@ -4,9 +4,10 @@ namespace App\Controller\Admin;
 
 use App\Entity\Users;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -23,14 +24,19 @@ class UsersCrudController extends AbstractCrudController
             ->setSearchFields(['firstName', 'lastName', 'email', 'phone']);
     }
     
-    /*
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
+            Field::new('id')->onlyOnDetail(),
+            EmailField::new('email'),
+            Field::new('firstName', 'Prénom'),
+            Field::new('lastName', 'Nom'),
+            Field::new('phone', 'Téléphone'),
+            Field::new('createdAt', 'Créé le')->hideOnForm(),
+            Field::new('updatedAt', 'Mis à jour le')->hideOnForm(),
+            AssociationField::new('memberships', 'Adhésions'),
+            AssociationField::new('teamMembers', 'Membres d\'équipe'),
+            BooleanField::new('isActive', 'Actif')->hideOnForm(),
         ];
     }
-    */
 }

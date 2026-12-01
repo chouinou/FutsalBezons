@@ -64,4 +64,9 @@ class TeamMember
 
         return $this;
     }
+
+    public function __toString(): string
+    {
+        return $this->user_id . ' - ' . $this->team_id . ' - ' . $this->role;
+    }
 }

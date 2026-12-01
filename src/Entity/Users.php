@@ -297,4 +297,9 @@ class Users implements UserInterface, PasswordAuthenticatedUserInterface
     {
         // Requise par l'interface en Symfony 7.4, à retirer pour Symfony 8
     }
+
+    public function __toString(): string
+    {
+        return $this->firstName . ' ' . $this->lastName;
+    }
 }

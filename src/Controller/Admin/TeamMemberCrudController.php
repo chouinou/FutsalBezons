@@ -4,9 +4,8 @@ namespace App\Controller\Admin;
 
 use App\Entity\TeamMember;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -24,14 +23,15 @@ class TeamMemberCrudController extends AbstractCrudController
             ->setSearchFields(['user_id.firstName', 'user_id.lastName', 'team_id.name']);
     }
 
-    /*
+    
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id'),
-            TextField::new('title'),
-            TextEditorField::new('description'),
+            Field::new('id')->onlyOnDetail(),
+            AssociationField::new('user_id', 'Membre'),
+            Field::new('role', 'Role'),
+            AssociationField::new('team_id', 'Equipe'),
         ];
     }
-    */
+    
 }

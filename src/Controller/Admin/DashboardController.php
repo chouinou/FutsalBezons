@@ -90,12 +90,13 @@ public function index(): Response
         yield MenuItem::section('Administration');
         yield MenuItem::linkto(UsersCrudController::class, 'Utilisateurs', 'fas fa-user');
         yield MenuItem::linkto(MembershipCrudController::class, 'Adhésions', 'fa fa-id-card-o');
-        yield MenuItem::linkto(PaymentCrudController::class, 'Paiement', 'fa fa-money');
+        yield MenuItem::linkto(PaymentCrudController::class, 'Paiements', 'fa fa-money');
         yield MenuItem::section('Club');
         yield MenuItem::linkto(TeamCrudController::class, 'Equipes', 'fas fa-users');
-        yield MenuItem::linkto(TeamMemberCrudController::class, 'Joueurs', 'fa fa-futbol-o');
+        yield MenuItem::linkto(TeamMemberCrudController::class, 'Membres d\'équipe', 'fa fa-futbol-o');
         yield MenuItem::linkto(MembershipCrudController::class, 'Adhésions', 'fa fa-id-card-o');
         yield MenuItem::linkto(SeasonCrudController::class, 'Saison', 'fas fa-trophy');
         yield MenuItem::linkto(EventsCrudController::class, 'Evenements', 'fa fa-calendar-o');
+        yield MenuItem::linkto(LocationCrudController::class, 'Lieux', 'fa fa-map-marker');
     }
 }
