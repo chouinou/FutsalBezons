@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon adhésion{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_profile') }}">Retour à mon profil</a>
+    <h1>Mon adhésion</h1>
+
+    {% if not season %}
+        <p>Les adhésions ne sont pas ouvertes pour le moment.</p>
+    {% else %}
+        <h2>Saison {{ season.name }}</h2>
+
+        {% if membership %}
+            <p>Statut de votre demande : <strong>{{ membership.status }}</strong></p>
+            {% if membership.status == 'Abandonné' %}
+                {% if membership.rejection %}<p>Motif : {{ membership.rejection }}</p>{% endif %}
+                <p>Contactez le club pour reprendre votre demande.</p>
+            {% endif %}
+        {% else %}
+            <ul>
+                <li>{{ app.user.firstName }} {{ app.user.lastName }}</li>
+                <li>{{ app.user.email }}</li>
+                <li>{{ app.user.phone }}</li>
+            </ul>
+            <p>Si une information est incorrecte, contactez le club avant d’envoyer.</p>
+            <p>Le certificat médical est contrôlé au club, puis le règlement se fait sur place.</p>
+
+            {{ form_start(form) }}
+                {{ form_widget(form) }}
+                <button type="submit">Envoyer ma demande</button>
+            {{ form_end(form) }}
+        {% endif %}
+    {% endif %}
+{% endblock %}

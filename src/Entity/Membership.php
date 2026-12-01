@@ -9,6 +9,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: MembershipRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_MEMBERSHIP_USER_SEASON', fields: ['user_id', 'season_id'])]
 class Membership
 {
     #[ORM\Id]
