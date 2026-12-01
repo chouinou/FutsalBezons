@@ -1,0 +1,28 @@
+{% set currentRoute = app.request.attributes.get('_route') %}
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="{{ path('app_home') }}">
+            <img src="{{ asset('club/assets/bezons-futsal-ball.svg') }}"
+                 alt="" width="36" height="36">
+            <span>AS Bezons Futsal</span>
+        </a>
+
+        <details class="site-menu">
+            <summary aria-label="Menu">
+                <span class="menu-icon" aria-hidden="true"><span></span></span>
+            </summary>
+
+            <nav class="menu-panel" aria-label="Navigation du club">
+                <a href="{{ path('app_home') }}"
+                   {% if currentRoute in ['app_home', 'app_club_home'] %}aria-current="page"{% endif %}>Accueil</a>
+                <a href="{{ path('app_login') }}"
+                   {% if currentRoute == 'app_login' %}aria-current="page"{% endif %}>Se connecter</a>
+                <a href="{{ path('app_register') }}"
+                   {% if currentRoute == 'app_register' %}aria-current="page"{% endif %}>Créer un compte</a>
+            </nav>
+        </details>
+    </div>
+</header>
