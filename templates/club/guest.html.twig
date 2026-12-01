@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    {% include 'club/_header.html.twig' %}
+
+    <main id="contenu" class="container page app-page" tabindex="-1">
+        {% block guest_content %}{% endblock %}
+    </main>
+{% endblock %}

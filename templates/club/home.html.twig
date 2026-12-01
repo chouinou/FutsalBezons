@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Accueil | AS Bezons Futsal</title>
+    <link rel="icon" href="{{ asset('club/assets/bezons-futsal-ball.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ asset('club/styles.css') }}">
+</head>
+<body class="guest-page">    
+    {% include 'club/_header.html.twig' %}
+
+    <main id="contenu" class="container page app-page" tabindex="-1">
+        <section class="feature welcome" aria-labelledby="bienvenue">
+            <div class="stack">
+                <h1 id="bienvenue">Bienvenue à l’AS Bezons Futsal</h1>
+                <p>Retrouvez votre équipe, le planning et votre dossier d’adhésion dans l’espace du club.</p>
+                <div class="actions"><a class="button button--light" href="{{ path('app_login') }}">Se connecter</a></div>
+            </div>
+        </section>
+        <p>Pas encore membre ? <a href="{{ path('app_register') }}">Créer un compte</a></p>
+    </main>
+</body>
+</html>

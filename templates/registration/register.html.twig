@@ -1,9 +1,46 @@
-{% extends 'base.html.twig' %}
+{% extends 'club/guest.html.twig' %}
 
-{% block body %}
-    <h1>Inscription</h1>
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <button type="submit">Créer mon compte</button>
-    {{ form_end(form) }}
+{% block title %}Créer un compte | AS Bezons Futsal{% endblock %}
+
+{% block guest_content %}
+    <div class="login-layout stack">
+        <header class="login-title stack stack--tight">
+            <div class="login-mark">
+                <img class="icon" src="{{ asset('club/assets/login-ball.svg') }}"
+                     alt="" width="25" height="25">
+            </div>
+            <h1>Créer un compte</h1>
+        </header>
+
+        {{ form_start(form, {attr: {class: 'card app-card stack'}}) }}
+            {{ form_errors(form) }}
+
+            <div class="two-columns">
+                {{ form_row(form.firstName, {row_attr: {class: 'field'}}) }}
+                {{ form_row(form.lastName, {row_attr: {class: 'field'}}) }}
+            </div>
+
+            {{ form_row(form.email, {label: 'Adresse e-mail', row_attr: {class: 'field'}}) }}
+            {{ form_row(form.phone, {row_attr: {class: 'field'}}) }}
+
+            {{ form_errors(form.plainPassword) }}
+            {{ form_row(form.plainPassword.first, {row_attr: {class: 'field'}}) }}
+            {{ form_row(form.plainPassword.second, {row_attr: {class: 'field'}}) }}
+
+            <div>
+                <div class="check-line">
+                    {{ form_widget(form.isAdult) }}
+                    {{ form_label(form.isAdult) }}
+                </div>
+                {{ form_errors(form.isAdult) }}
+            </div>
+
+            <button class="button button--full" type="submit">Créer mon compte</button>
+
+            <p class="login-bottom">
+                <a href="{{ path('app_login') }}">Retour à la connexion</a>
+            </p>
+        {{ form_end(form) }}
+    </div>
 {% endblock %}
+
